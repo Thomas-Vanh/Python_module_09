@@ -1,4 +1,3 @@
-from __future__ import annotations
 from pydantic import BaseModel, Field, ValidationError, model_validator
 from enum import Enum
 from datetime import datetime
@@ -69,7 +68,7 @@ if __name__ == "__main__":
             signal_strength=8.5,
             location="Area 51, Nevada",
             duration_minutes=45,
-            witness_count=3,
+            witness_count=2,
             contact_type="telepathic",
             message_received="Greetings from Zeta Reticuli"
         )
