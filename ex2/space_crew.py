@@ -56,21 +56,12 @@ class SpaceMission(BaseModel):
 def main() -> None:
     print("Space Mission Crew Validation")
     print("=" * 40)
-
-    try:
-        mission_0 = SpaceMission(
-            mission_name="Mars Colony Establishment",
-            mission_id="M2024_MARS",
-            destination="Mars",
-            duration_days=900,
-            budget_millions=2500.0,
-            launch_date="2026-12-12",
-            crew=[
+    crew_memb: list[CrewMember] = [
                 CrewMember(
                     member_id="C001",
                     name="Sarah Connor",
                     specialization="Mission Command",
-                    rank="commander",
+                    rank=Rank.COMMANDER,
                     years_experience=10,
                     age=35
                 ),
@@ -78,7 +69,7 @@ def main() -> None:
                     member_id="C002",
                     name="John Smith",
                     specialization="Navigation",
-                    rank="lieutenant",
+                    rank=Rank.LIEUTENANT,
                     years_experience=10,
                     age=28
                 ),
@@ -86,11 +77,20 @@ def main() -> None:
                     member_id="C003",
                     name="Alice Johnson",
                     specialization="Engineering",
-                    rank="officer",
+                    rank=Rank.OFFICER,
                     years_experience=3,
                     age=30
                 )
-            ]
+    ]
+    try:
+        mission_0 = SpaceMission(
+            mission_name="Mars Colony Establishment",
+            mission_id="M2024_MARS",
+            destination="Mars",
+            duration_days=900,
+            budget_millions=2500.0,
+            launch_date=datetime.fromisoformat("2026-12-12"),
+            crew=crew_memb
         )
 
         print("Valid mission created:")
@@ -118,12 +118,12 @@ def main() -> None:
             destination="Moon",
             duration_days=10,
             budget_millions=100.0,
-            launch_date="2026-12-12",
+            launch_date=datetime.fromisoformat("2026-12-12"),
             crew=[
                 CrewMember(
                     name="Noob Terminator",
                     specialization="Cook",
-                    rank="cadet",
+                    rank=Rank.CADET,
                     years_experience=0,
                     member_id="NOOB00",
                     age=20
